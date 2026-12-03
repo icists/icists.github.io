@@ -1,0 +1,8 @@
+---
+import { getEntry } from 'astro:content';
+import ScofPage from '../components/scof/ScofPage.astro';
+
+const page = (await getEntry('scof', '2022'))!.data;
+---
+
+<ScofPage page={page} />

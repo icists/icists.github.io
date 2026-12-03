@@ -1,0 +1,86 @@
+# Projects > GRAFFITI Startup Festival (/graffiti-startup-festival)
+title: GRAFFITI Startup Festival
+hero:
+  image: ../../assets/images/graffiti/hero.jpg
+  title: GRAFFITI Startup Festival
+
+edition:
+  title: GRAFFITI 2023
+  theme: Spray GREEN
+  poster: ../../assets/images/graffiti/poster-2023.jpg
+  sections:
+    - heading: Programs
+      style: bullets
+      items: [Speech, Team Projects, Investment Game]
+    - heading: Startups & Sponsors
+      style: inline
+      people:
+        - { name: QuantumCat, href: "https://quantumcat.com/" }
+        - { name: Aetech, href: "https://aetech.co.kr/" }
+        - { name: Nuvilab, href: "https://www.nuvilab.com/" }
+        - { name: Seawith, href: "https://seawith.net/" }
+        - { name: Refeely, href: "https://www.refeely.com/" }
+        - { name: 60Hertz, href: "https://60hz.io/" }
+        - { name: Nutri Industry, href: "https://www.nutri.kr/" }
+        - { name: Inobus, href: "https://www.inobus.co.kr/" }
+  sponsors:
+    - { name: Startup KAIST, logo: ../../assets/images/graffiti/sponsor-startup-kaist.png }
+    - { name: DREAMPLUS, logo: ../../assets/images/graffiti/sponsor-dreamplus.png }
+    - { name: EVENTUS, logo: ../../assets/images/graffiti/sponsor-eventus.png }
+    - { name: 미래과학기술지주, logo: ../../assets/images/graffiti/sponsor-mirae-holdings.png }
+    - { name: KAIST 과학기술정책대학원, logo: ../../assets/images/graffiti/sponsor-kaist-stp.png }
+    - { name: KAIST Global Leadership Center, logo: ../../assets/images/graffiti/sponsor-kaist-glc.png }
+    - { name: sopoong, logo: ../../assets/images/graffiti/sponsor-sopoong.png }
+    - { name: kakao impact, logo: ../../assets/images/graffiti/sponsor-kakao-impact.png }
+
+about:
+  title: GRAFFITI Startup Festival
+  body: |
+    It has become the societal norm to prioritize 'doing what you have to do' over 'doing what you must do'. Young people are choosing more stable paths, consuming the present for the sake of the future. ICISTS questions this mentality.
+
+    Startups are pioneers who contemplate and pursue the values they dream of. We aim to inspire young people with the stories and mentalities of startups, encouraging them to take on challenges.
+
+    At the GRAFFITI Startup Festival startups and young people can come together, closely interact, and exchange the values of taking on challenges. We aim to lower the societal barriers to start taking on challenges.
+
+# Bold text is highlighted in yellow.
+blocks:
+  - heading: Vision
+    items:
+      - To spread the value of **'pursuing what you want to do'** to university students, who will be the leaders of future society.
+  - heading: Mission
+    items:
+      - To break existing stereotypes and provide participants with a chance of intense study on various themes.
+      - To involve university students in every stage of the event from planning to execution, fostering the formation of long-term networks.
+  - heading: Workshop Overview
+    body: |
+      GRAFFITI [gra`fi:ti]
+
+      **[Noun]** Art created by free spirits, surpassing the limitations of canvases to express their desires in their chosen locations.
+
+      **[ICISTS Definition]** A space where participants can learn the challenging and enterprising mindset of startup founders striving for their goals in their desired fields.
+  - heading: Workshop Participants & Benefits
+  - heading: Students StartUp Teams
+    level: h3
+    items:
+      - Opportunities for **promotion and networking** with general participants, sponsors, and participating VCs
+      - Investment game prize money and **recruitment opportunities**
+  - heading: Sponsors
+    level: h3
+    items:
+      - "**Offline and online promotion opportunities**"
+      - Early online recruitment (authority to recruit and select team members through online promotion when participating in the Team Project)
+      - Promotion opportunities through lecture sessions
+      - Unlimited matchmaking opportunities
+      - Operation of sponsor booths and events during the investment game
+      - Contribution to the spread of startup culture
+  - heading: VC
+    level: h3
+    items:
+      - Discovery of carefully selected **early-stage startups**
+      - Contribution to the spread of startup culture
+      - Offline and online promotion opportunities
+  - heading: Team Project Participants
+    level: h3
+    items:
+      - Development of startup mentality
+      - Opportunity to dive into the **startup ecosystem**

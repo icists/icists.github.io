@@ -1,0 +1,28 @@
+# About Us > Divisions (/divisions)
+# theme: yellow | navy | sky | black  (background colour of each band)
+title: Divisions
+items:
+  - name: Executive
+    theme: yellow
+    image: ../../assets/images/about/division-executive.jpg
+    text: The executive board is responsible for overseeing ICISTS, formulating annual plans, and distributing tasks across departments. They mediate any interdepartmental conflicts and give final approval on budgets and vacations.
+  - name: Finance
+    theme: navy
+    image: ../../assets/images/about/division-finance.jpg
+    text: "The finance department handles all financial operations: preparing the budget, managing expenditures, and securing sponsorships."
+  - name: Coordination and Planning
+    theme: sky
+    image: ../../assets/images/about/division-coordination-planning.jpg
+    text: As the brain of ICISTS, this department designs the overarching structure of events. They conduct studies to develop the overall themes and sessions for each event.
+  - name: Public Relations
+    theme: yellow
+    image: ../../assets/images/about/division-public-relations.jpg
+    text: The public relations department promotes ICISTS within and outside KAIST, advertises events, and recruits participants.
+  - name: Sponsorship and Partnership
+    theme: navy
+    image: ../../assets/images/about/division-sponsorship-partnership.jpg
+    text: The sponsorship and partnership department establishes partnerships with companies, institutions, and student organizations that support ICISTS's vision or assist in hosting events.
+  - name: Media and Design
+    theme: black
+    image: ../../assets/images/about/division-media-design.jpg
+    text: The media and design department oversees and maintains all visual products such as promotional videos, posters, the Instagram account, and the website.

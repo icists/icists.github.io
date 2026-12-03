@@ -1,0 +1,100 @@
+---
+// About Us > Newsroom
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSingle } from '../lib/content';
+
+const page = await getSingle('newsroom');
+---
+
+<BaseLayout title={page.title}>
+  <section class="section newsroom">
+    <div class="container">
+      <h1 class="page-title condensed">{page.title}</h1>
+      <ul class="news-list">
+        {
+          page.items.map((item) => (
+            <li class="news-item">
+              <a href={item.href} target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true">
+                <Image src={item.image} alt="" widths={[240, 480]} sizes="220px" />
+              </a>
+              <div>
+                <p class="outlet display">{item.outlet}</p>
+                <a href={item.href} target="_blank" rel="noopener" class="headline">
+                  {item.headline}
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .newsroom {
+    padding-top: clamp(32px, 5vw, 56px);
+  }
+
+  .page-title {
+    margin-bottom: clamp(24px, 4vw, 40px);
+    color: var(--color-sky);
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    text-transform: uppercase;
+  }
+
+  .news-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 48px) clamp(24px, 4vw, 56px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
+    gap: clamp(16px, 2.5vw, 28px);
+    align-items: start;
+  }
+
+  .thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #1a1a1a;
+  }
+
+  .outlet {
+    margin-bottom: 0.4em;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .headline {
+    font-family: 'Pretendard Variable', var(--font-body);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.45;
+    text-underline-offset: 4px;
+  }
+
+  .headline:hover {
+    color: var(--color-yellow);
+  }
+
+  @media (max-width: 900px) {
+    .news-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .news-item {
+      grid-template-columns: 110px minmax(0, 1fr);
+    }
+  }
+</style>

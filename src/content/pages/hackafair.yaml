@@ -1,0 +1,63 @@
+# Projects > Hackafair (/icists-hackafair-2024)
+# In markdown text, <mark>…</mark> is yellow and <mark class="sky">…</mark> is light blue.
+title: ICISTS Hackafair 2024 (해커페어 2024)
+description: 분열된 사회를 연결하다 - Reconnect Society
+hero:
+  image: ../../assets/images/hackafair/hero.jpg
+  eyebrow: Reconnect Society
+  logo: ../../assets/images/hackafair/logo.png
+  logoAlt: Hackafair
+
+facts:
+  - "Date : AUG 7 - AUG 11, 2024"
+  - "Venue : KAIST Daejeon Campus"
+
+intro:
+  title: 분열된 사회의 재연결 - Reconnect Society
+  body: |
+    **오늘날 우리는 그 어느 때보다 <mark>분열된 사회</mark>에서 살아가고 있습니다.** 인터넷과 맞춤형 알고리즘은 개개인이 취향에 맞는 컨텐츠를 찾아내고 즐길 수 있는 세상을 열었습니다. 그러나 개인주의의 발달은 다양성과 취향의 존중이라는 긍정적 효과를 넘어, 사회적 갈등과 관계의 단절이라는 새로운 문제를 만들어내고 있습니다.
+
+    최근 '<mark class="sky">**대중문화의 실종**</mark>'이 새로운 사회 현상으로 떠오르고 있습니다. 불과 몇 년 전만 해도 주말의 예능 프로그램, 누구나 아는 아이돌처럼 대한민국을 관통하는 대중문화는 뚜렷했습니다. 그러나 2024년의 대한민국에 '국민 예능'은 존재하지 않습니다. 모두가 유튜브를 보지만, 그 속에 담긴 추천 컨텐츠는 천차만별입니다. <mark>문화의 파편화</mark>는 자극적 컨텐츠가 득세하는 <mark class="sky">문화의 극단화</mark>로 이어졌습니다.
+
+    분열된 사회는 대한민국만의 문제가 아닙니다. 많은 전문가들은 코로나19를 경계로 세계가 <mark>**복합적 위기(Polycrisis)**</mark>에 빠졌다고 진단합니다. 복합적 위기는 세계 곳곳에서 다양한 위기와 갈등이 동시다발적으로 일어나는 상황을 의미합니다. <mark class="sky">정치적 양극화, 젠더 갈등, 빈부격차, 지역 불균형, 세대 간 단절, 기후 위기, 이웃 간 단절</mark> 등 수많은 사회적 단절과 갈등이 우리를 '분열된 사회'로 이끌고 있습니다.
+
+    우리는 어떻게 분열된 사회를 극복해야 할까요? ICISTS(아싯)은 해커페어 2024를 통해 <mark>**분열된 사회를 다시 하나로 묶을 수 있는 대학생들의 참신한 아이디어**</mark>를 찾아보고자 합니다.
+
+timetable:
+  title: Timetable
+  image: ../../assets/images/hackafair/timetable.png
+  alt: "Hackafair 2024 timetable: Day 1 registration, keynote speech and culture night; Days 2-4 hackathon, discussion, talk concert and mentoring; Day 5 tech-fair, closing ceremony and culture night with dinner; Day 6 post-workshop tour in Daejeon."
+
+edition:
+  title: ICISTS Hackafair 2024
+  theme: Reconnect Society
+  poster: ../../assets/images/hackafair/poster.jpg
+  sections:
+    - heading: Sessions
+      items: ["**Speech**", "**Hackathon**", "**Tech-Fair**", "**Culture Night**", "**Korea Daejeon Tour**"]
+
+application:
+  title: Application
+  buttons:
+    - label: 한국 참가자용
+      href: https://docs.google.com/forms/d/e/1FAIpQLSfQHAa-fF2J1jaIeA0F8I15O2PgmeUamQMtaO2t3OcjtJOV1A/viewform
+    - label: For Foreigners
+      href: https://docs.google.com/forms/d/e/1FAIpQLSdMwuOOijMiGXb5XeNN5s-QC1_4xn798QGYV39tQh3Gw0RJuQ/viewform
+
+# PDFs live in public/s/ so the old Squarespace links (/s/...) keep working.
+documents:
+  title: Documents
+  buttonLabel: Download
+  items:
+    - label: "[KOR] 사업 계획서"
+      cover: ../../assets/images/hackafair/doc-business-plan-kr.jpg
+      file: /s/ICISTS-Hackafair-2024-_240515.pdf
+    - label: "[KOR] 후원 제안서"
+      cover: ../../assets/images/hackafair/doc-sponsorship-kr.jpg
+      file: /s/_240522.pdf
+    - label: "[ENG] Business Plan"
+      cover: ../../assets/images/hackafair/doc-business-plan-en.jpg
+      file: /s/ENG-ICISTS-Hackafair-2024-Business-Plan_240522.pdf
+    - label: "[ENG] Sponsorship Brochure"
+      cover: ../../assets/images/hackafair/doc-sponsorship-en.jpg
+      file: /s/Hackafair-Sponsorship-Brochure_240522.pdf

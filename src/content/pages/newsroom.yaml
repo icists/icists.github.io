@@ -1,0 +1,51 @@
+# About Us > Newsroom (/newsroom). Newest first.
+title: Newsroom
+items:
+  - outlet: 매일경제
+    headline: 카이스트 아이시스츠, 뉴욕서 'AI기술·창업 실력' 뽐낼 해커페어 연다
+    href: https://n.news.naver.com/mnews/article/009/0005255326?sid=102
+    image: ../../assets/images/news/mk-hackafair-2024.jpg
+  - outlet: "@1q60_official"
+    headline: ※감동주의※ 제대로 실패하는 방법, 흔한 카이스트 학생들의 천하제일🤪망한 과제 자랑대회
+    href: https://youtu.be/0OhlZQJd6uQ
+    image: ../../assets/images/news/1q60-failure-contest.jpg
+  - outlet: YTN
+    headline: "'망한 과제 자랑대회'...\"제 실패담 들어보실래요?\" [앵커리포트]"
+    href: https://n.news.naver.com/mnews/article/052/0001955421?sid=102
+    image: ../../assets/images/news/ytn-failure-contest.jpg
+  - outlet: KAIST TIMES
+    headline: "GRAFFITI 2023 : Spray Green KAIST에서 개최"
+    href: https://times.kaist.ac.kr/news/articleView.html?idxno=21141
+    image: ../../assets/images/news/kaist-times-graffiti-2023.jpg
+  - outlet: HelloDD
+    headline: 학생 주도 창업페스티벌 매력속으로… 'GRAFFITI' 개최
+    href: https://www.hellodd.com/news/articleView.html?idxno=69266
+    image: ../../assets/images/news/hellodd-graffiti.jpg
+  - outlet: KAIST TIMES
+    headline: 스타트업의 축제, GRAFFITI를 이끌다.
+    href: https://times.kaist.ac.kr/news/articleView.html?idxno=20780
+    image: ../../assets/images/news/kaist-times-graffiti.jpg
+  - outlet: the science monitor
+    headline: KAIST, 대학생 국제 학술대회 ICISTS 2019 개최
+    href: http://scimonitors.com/kaist-대학생-국제-학술대회-icists-2019-개최/
+    image: ../../assets/images/news/science-monitor-2019.jpg
+  - outlet: 서울경제
+    headline: 주식회사 시작점, 핵심 IT기업과 함께 2021 Summer Startup Concert 개최
+    href: https://www.sedaily.com/NewsView/22Q823T7QV
+    image: ../../assets/images/news/sedaily-startup-concert.jpg
+  - outlet: 동아사이언스
+    headline: "'과학의 미학' 주제 대학생 학술대회 이달 말 열린다"
+    href: http://dongascience.donga.com/news.php?idx=29742
+    image: ../../assets/images/news/dongascience-2019.jpg
+  - outlet: naver news
+    headline: KAIST, 대학생 국제컨퍼런스 '아이시스츠 2017' 개최
+    href: https://search.naver.com/search.naver?where=news&query=%EC%95%84%EC%9D%B4%EC%8B%9C%EC%8A%A4%EC%B8%A0&docid=4210002731797
+    image: ../../assets/images/news/naver-2017.png
+  - outlet: Naver news
+    headline: 아시아 최대 대학생 학술대회 "ICISTS 2018"
+    href: https://search.naver.com/search.naver?where=news&query=%EC%95%84%EC%9D%B4%EC%8B%9C%EC%8A%A4%EC%B8%A0&docid=4210003399158
+    image: ../../assets/images/news/naver-2018.png
+  - outlet: the science times
+    headline: ICISTS-KAIST 2016, 아시아 최대 국제 대학생 컨퍼런스
+    href: https://www.sciencetimes.co.kr/?news=아시아-최대-국제-대학생-컨퍼런스
+    image: ../../assets/images/news/science-times-2016.jpg

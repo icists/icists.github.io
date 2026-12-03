@@ -1,0 +1,149 @@
+---
+// One past event: title, theme, lists (topics, speakers, ...) and its poster.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { markdownInline } from '../lib/markdown';
+
+interface Section {
+  heading: string;
+  items?: string[];
+  people?: { name: string; href?: string }[];
+  style?: 'lines' | 'bullets' | 'inline';
+}
+
+interface Props {
+  title: string;
+  theme: string;
+  poster: ImageMetadata;
+  sections: Section[];
+  id?: string;
+}
+
+const { title, theme, poster, sections, id } = Astro.props;
+---
+
+<article class="edition" id={id}>
+  <div class="text">
+    <h2 class="title display">{title}</h2>
+    <p class="theme condensed">{theme}</p>
+    {
+      sections.map((section) => (
+        <section class="group">
+          <h3 class="group-heading">{section.heading}</h3>
+          {section.items && (
+            <ul class:list={['items', section.style === 'bullets' ? 'bullets' : 'lines']}>
+              {section.items.map((item) => (
+                <li set:html={markdownInline(item)} />
+              ))}
+            </ul>
+          )}
+          {section.people && (
+            <p class="people">
+              {section.people.map((person, i) => (
+                <>
+                  {i > 0 && <span class="sep"> / </span>}
+                  {person.href ? (
+                    <a href={person.href} target="_blank" rel="noopener">
+                      {person.name}
+                    </a>
+                  ) : (
+                    <span>{person.name}</span>
+                  )}
+                </>
+              ))}
+            </p>
+          )}
+        </section>
+      ))
+    }
+    <slot />
+  </div>
+  <div class="poster">
+    <Image src={poster} alt={`${title} poster`} widths={[360, 540, 720]} sizes="(max-width: 860px) 80vw, 360px" />
+  </div>
+</article>
+
+<style>
+  .edition {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .title {
+    font-size: clamp(2.1rem, 5vw, 3.5rem);
+  }
+
+  .theme {
+    margin: 0.35em 0 1.4em;
+    color: var(--color-yellow);
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  }
+
+  .group + .group {
+    margin-top: 1.8em;
+  }
+
+  .group-heading {
+    margin-bottom: 0.6em;
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    font-weight: 300;
+  }
+
+  .items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lines li + li {
+    margin-top: 0.45em;
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: 1.3em;
+  }
+
+  .bullets li + li {
+    margin-top: 0.3em;
+  }
+
+  .bullets li::before {
+    content: '·';
+    position: absolute;
+    left: 0.35em;
+    font-weight: 700;
+  }
+
+  .items :global(strong),
+  .people {
+    font-weight: 600;
+  }
+
+  .people a {
+    text-underline-offset: 3px;
+  }
+
+  .sep {
+    font-weight: 300;
+  }
+
+  .poster img {
+    width: 100%;
+    border-radius: 2px;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+  }
+
+  @media (max-width: 860px) {
+    .edition {
+      grid-template-columns: 1fr;
+    }
+
+    .poster {
+      order: -1;
+      width: min(100%, 380px);
+    }
+  }
+</style>

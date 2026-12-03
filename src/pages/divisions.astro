@@ -1,0 +1,134 @@
+---
+// About Us > Divisions
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/Divider.astro';
+import { getSingle } from '../lib/content';
+
+const page = await getSingle('divisions');
+const edges = ['wave', 'slant', 'wave-reverse', 'wave', 'slant'] as const;
+---
+
+<BaseLayout title={page.title}>
+  {
+    page.items.map((division, i) => (
+      <>
+        <section class:list={['band', `band--${division.theme}`, { reverse: i % 2 === 1, first: i === 0 }]}>
+          <div class="container">
+            {i === 0 && <h1 class="page-title display">{page.title}</h1>}
+            <div class="division">
+              <div class="photo">
+                <Image
+                  src={division.image}
+                  alt={`${division.name} team`}
+                  widths={[400, 640, 900]}
+                  sizes="(max-width: 760px) 100vw, 420px"
+                />
+              </div>
+              <div class="text">
+                <h2>{division.name}</h2>
+                <p>{division.text}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        {i < page.items.length - 1 && (
+          <Divider from={division.theme} to={page.items[i + 1].theme} shape={edges[i % edges.length]} />
+        )}
+      </>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .band {
+    padding-block: clamp(40px, 6vw, 72px);
+  }
+
+  .band.first {
+    padding-top: clamp(32px, 5vw, 56px);
+  }
+
+  .band--yellow {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  .band--navy {
+    background: var(--color-navy);
+  }
+
+  .band--sky {
+    background: var(--color-sky);
+    color: var(--color-ink);
+  }
+
+  .band--black {
+    background: var(--color-bg);
+  }
+
+  .page-title {
+    margin-bottom: clamp(24px, 4vw, 40px);
+    text-align: center;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+  }
+
+  .division {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+
+  .reverse .division {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  }
+
+  .reverse .photo {
+    order: 2;
+  }
+
+  .photo img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .text {
+    max-width: 520px;
+  }
+
+  .reverse .text {
+    justify-self: end;
+  }
+
+  h2 {
+    margin-bottom: 0.8em;
+    font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+    font-weight: 400;
+    text-transform: none;
+  }
+
+  .text p {
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 760px) {
+    .division,
+    .reverse .division {
+      grid-template-columns: 1fr;
+    }
+
+    .reverse .photo {
+      order: 0;
+    }
+
+    .reverse .text {
+      justify-self: start;
+    }
+  }
+</style>

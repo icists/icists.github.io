@@ -1,0 +1,49 @@
+---
+// Curved/slanted edge between two coloured bands.
+type Color = 'black' | 'yellow' | 'navy' | 'sky';
+
+interface Props {
+  from: Color; // colour of the band above
+  to: Color; // colour of the band below
+  shape?: 'arc-down' | 'arc-up' | 'wave' | 'wave-reverse' | 'slant' | 'slant-reverse';
+  /** Lay the edge over the bottom of the previous block (e.g. a photo banner). */
+  overlap?: boolean;
+}
+
+const { from, to, shape = 'arc-down', overlap = false } = Astro.props;
+const color = (c: Color) => `var(--color-${c === 'black' ? 'bg' : c})`;
+
+// Each path is the area of the lower band on a 1440 x 120 canvas.
+const paths = {
+  'arc-down': 'M0,0 Q720,240 1440,0 V120 H0 Z',
+  'arc-up': 'M0,120 Q720,-110 1440,120 Z',
+  wave: 'M0,60 C300,0 520,15 760,70 C980,120 1180,110 1440,40 V120 H0 Z',
+  'wave-reverse': 'M0,40 C250,110 470,100 720,50 C980,0 1200,10 1440,70 V120 H0 Z',
+  slant: 'M0,10 L1440,110 V120 H0 Z',
+  'slant-reverse': 'M0,110 L1440,10 V120 H0 Z',
+};
+---
+
+<svg
+  class:list={['divider', { overlap }]}
+  viewBox="0 0 1440 120"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  style={overlap ? undefined : `background:${color(from)}`}
+>
+  <path d={paths[shape]} fill={color(to)}></path>
+</svg>
+
+<style>
+  .divider {
+    display: block;
+    width: 100%;
+    height: clamp(36px, 7vw, 110px);
+    margin-block: -1px;
+  }
+
+  .overlap {
+    position: relative;
+    margin-top: calc(-1 * clamp(36px, 7vw, 110px));
+  }
+</style>

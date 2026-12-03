@@ -1,0 +1,220 @@
+---
+// Projects > Hackafair
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Divider from '../components/Divider.astro';
+import Button from '../components/Button.astro';
+import EditionBlock from '../components/EditionBlock.astro';
+import { getSingle } from '../lib/content';
+import { markdown } from '../lib/markdown';
+
+const page = await getSingle('hackafair');
+---
+
+<BaseLayout title={page.title} description={page.description} lang="ko">
+  <Hero image={page.hero.image} eyebrow={page.hero.eyebrow} size="small" dim={0.3}>
+    <h1 class="hero-logo">
+      <Image src={page.hero.logo} alt={page.hero.logoAlt} width={480} loading="eager" />
+    </h1>
+  </Hero>
+
+  <section class="facts">
+    <div class="container">
+      {page.facts.map((fact) => <p class="display">{fact}</p>)}
+    </div>
+  </section>
+  <Divider from="navy" to="black" shape="wave" />
+
+  <section class="intro">
+    <div class="container content">
+      <h2 class="display">{page.intro.title}</h2>
+      <div class="rich" set:html={markdown(page.intro.body)} />
+    </div>
+  </section>
+
+  <section class="timetable">
+    <div class="container">
+      <h2 class="display">{page.timetable.title}</h2>
+      <Image src={page.timetable.image} alt={page.timetable.alt} widths={[700, 1100, 1600]} sizes="(max-width: 1100px) 100vw, 1000px" />
+    </div>
+  </section>
+  <Divider from="yellow" to="black" shape="arc-up" />
+
+  <section class="section-tight">
+    <div class="container content">
+      <EditionBlock {...page.edition} />
+    </div>
+  </section>
+
+  <section class="section-tight centered">
+    <div class="container">
+      <h2 class="section-title display">{page.application.title}</h2>
+      <div class="buttons">
+        {page.application.buttons.map((button) => <Button href={button.href}>{button.label}</Button>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight centered documents">
+    <div class="container">
+      <h2 class="section-title display">{page.documents.title}</h2>
+      <ul class="doc-list">
+        {
+          page.documents.items.map((doc) => (
+            <li class="doc">
+              <a class="cover" href={doc.file} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <Image src={doc.cover} alt="" widths={[320, 520]} sizes="(max-width: 700px) 70vw, 300px" />
+              </a>
+              <h3 class="condensed">{doc.label}</h3>
+              <Button href={doc.file} download>
+                {page.documents.buttonLabel}
+              </Button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-logo {
+    width: min(70vw, 380px);
+    margin-top: 4px;
+  }
+
+  .hero-logo img {
+    width: 100%;
+  }
+
+  .facts {
+    background: var(--color-navy);
+    padding: clamp(48px, 7vw, 80px) 0 clamp(16px, 3vw, 32px);
+  }
+
+  .facts p {
+    margin: 0;
+    font-size: clamp(1.8rem, 4.6vw, 3.4rem);
+    line-height: 1.25;
+  }
+
+  .content {
+    max-width: 1040px;
+  }
+
+  .intro {
+    padding: clamp(24px, 4vw, 48px) 0 var(--section-space);
+  }
+
+  .intro h2 {
+    margin-bottom: 1em;
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+  }
+
+  .intro .rich {
+    font-family: 'Pretendard Variable', var(--font-body);
+    font-weight: 400;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .intro .rich :global(strong) {
+    font-weight: 700;
+  }
+
+  .timetable {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    padding-block: clamp(40px, 6vw, 72px) clamp(16px, 3vw, 32px);
+  }
+
+  .timetable h2 {
+    margin-bottom: 0.8em;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+  }
+
+  .timetable img {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+
+  .section-tight {
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+
+  .centered {
+    text-align: center;
+  }
+
+  .section-title {
+    margin-bottom: 1em;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px clamp(24px, 6vw, 96px);
+  }
+
+  .buttons :global(.button) {
+    min-width: 240px;
+  }
+
+  .documents {
+    padding-bottom: var(--section-space);
+  }
+
+  .doc-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 7vw, 80px) clamp(24px, 5vw, 64px);
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .doc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cover {
+    display: block;
+    width: min(100%, 320px);
+    margin-bottom: 24px;
+    transition: transform 0.2s ease;
+  }
+
+  .cover:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Paper-stack look */
+  .cover img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    background: #fff;
+    box-shadow:
+      10px 10px 0 -2px #d9d9d9,
+      20px 20px 0 -4px #a9a9a9,
+      0 20px 40px rgb(0 0 0 / 0.5);
+  }
+
+  .doc h3 {
+    margin: 12px 0 18px;
+    font-size: 1.7rem;
+  }
+
+  @media (max-width: 700px) {
+    .doc-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

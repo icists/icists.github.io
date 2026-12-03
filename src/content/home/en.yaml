@@ -1,0 +1,57 @@
+# English home page: served at /main-en
+lang: en
+title: Homepage
+description: Meet People, Get Inspired
+languageSwitch: { label: KOR, href: /main-kr }
+
+hero:
+  image: ../../assets/images/home/hero-graffiti.jpg
+  title: "GRAFFITI 2025: AI STARTUP"
+  subtitle: International Challengers for the Integration of Science, Technology, and Society
+  buttons:
+    - label: "More information for GRAFFITI2025: @icistskaist"
+      href: https://www.instagram.com/icistskaist
+      icon: instagram
+    - label: "More information for GRAFFITI2025: EVENTUS"
+      href: https://event-us.kr/graffitiicists/event/106598
+
+values:
+  title: Core Values
+  items:
+    - icon: ../../assets/images/home/value-connection.png
+      title: Connection
+      text: We connect current and future leaders through academic events. ICISTS bridges companies, institutions, and individuals in the science and technology sector to create new value.
+    - icon: ../../assets/images/home/value-cooperation.png
+      title: Cooperation
+      text: We host conferences and workshops by collaborating with multiple companies and institutions. From GRAFFITI which we partnered with the KAIST Startup Institute to hold to the "Failed Project Exhibition" that was held with the CAF, flexible cooperation is ICISTS's strength.
+    - icon: ../../assets/images/home/value-integration.png
+      title: Integration
+      text: We break down the barriers created by stereotypes. Through SCOF, we dismantled the boundaries between the public and scientists, merging science with the fields of humanities. By integrating diverse fields, ICISTS focuses on the essence of knowledge.
+
+projects:
+  title: Our Projects
+  items:
+    - title: ICISTS-KAIST
+      years: 2005 - 2019
+      image: ../../assets/images/home/project-conference.jpg
+      imageAlt: Gala night of the ICISTS-KAIST conference
+      text: The ICISTS-KAIST Conferences recruited more than 200 participants from 2005 to 2019 from 20 countries. It was Asia's largest student event and has been named the official project for [Education for Sustainable Development (ESD) by UNESCO](https://esd.unesco.or.kr/) for the fourth consecutive years. (2014-2017)
+      link: { label: Read More, href: /icists-kaist-conferences }
+    - title: GRAFFITI
+      years: 2019 - 2023
+      image: ../../assets/images/home/project-graffiti.jpg
+      imageAlt: Team project session at the GRAFFITI Startup Festival
+      text: "GRAFFITI : Startup Festival recruited about 100 domestic participants from 2019 to 2023. The workshop linked Series A or B startups with university students, and it has collaborated with the [KAIST Start-Up Center](https://startup.kaist.ac.kr/)."
+      link: { label: Read More, href: /graffiti-startup-festival }
+    - title: SCOF
+      years: 2022 - 2023
+      image: ../../assets/images/home/project-scof.jpg
+      imageAlt: SCOF participants visiting the exhibition booths
+      text: "SCOF : Science Communication Festival recruited about 60 domestic participants from 2022 to 2023. The workshop, which tried to spread scientific communication that was an unfamiliar concept at the time, was recognized for its experimental purpose of allowing university students to experience the value of science."
+      link: { label: Read More, href: /scof-2023 }
+    - title: Failed Tasks Showdown Contest
+      years: "2023 -"
+      image: ../../assets/images/home/project-failure-contest.jpg
+      imageAlt: A presenter at the Failed Tasks Showdown Contest
+      text: The Failed Tasks Showdown Contest, which was held in October 2023, was co-hosted by [KAIST Center for Ambitious Failure](https://caf.kaist.ac.kr/) and ICISTS. More than 140 KAIST members attended the event with great sympathy for the purpose of sharing failures, and more than [15 teams of Korean Press](https://search.naver.com/search.naver?where=nexearch&query=망한+과제+자랑대회) also conducted [coverage](https://www.google.com/search?q=망한+과제+자랑대회).
+      link: { label: Read More, href: /newsroom }

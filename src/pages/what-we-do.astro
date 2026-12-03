@@ -1,0 +1,130 @@
+---
+// About Us > Introduction
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Divider from '../components/Divider.astro';
+import { getSingle } from '../lib/content';
+import { markdown } from '../lib/markdown';
+
+const page = await getSingle('introduction');
+---
+
+<BaseLayout title={page.title}>
+  <Hero image={page.hero.image} eyebrow={page.hero.eyebrow} title={page.hero.title} size="large" dim={0.45} position="center 30%" />
+  <Divider from="black" to="black" shape="arc-down" overlap />
+
+  <section class="letter">
+    <div class="container-narrow rich" set:html={markdown(page.letter)} />
+  </section>
+
+  <Divider from="black" to="yellow" shape="arc-down" />
+  <section class="stats">
+    <ul class="container">
+      {
+        page.stats.map((stat) => (
+          <li>
+            <span class="stat-value display">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <Divider from="yellow" to="black" shape="arc-up" />
+
+  <section class="values">
+    <div class="container-narrow">
+      <h2 class="display">{page.values.title}</h2>
+      {
+        page.values.items.map((value) => (
+          <div class="value">
+            <h3 class="condensed">{value.title}</h3>
+            <p>{value.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .letter {
+    padding: clamp(24px, 4vw, 48px) 0 clamp(56px, 8vw, 96px);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .letter :global(p) {
+    margin-bottom: 1.1em;
+  }
+
+  .letter :global(a) {
+    color: var(--color-yellow);
+  }
+
+  .stats {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    padding-block: clamp(40px, 7vw, 96px);
+  }
+
+  .stats ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-block: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stat-value {
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+  }
+
+  .stat-label {
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  .values {
+    padding: clamp(24px, 4vw, 48px) 0 var(--section-space);
+    text-align: center;
+  }
+
+  .values h2 {
+    margin-bottom: clamp(32px, 5vw, 56px);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+
+  .values .value {
+    font-size: 1.15rem;
+  }
+
+  .values .value + .value {
+    margin-top: clamp(36px, 5vw, 56px);
+  }
+
+  .values h3 {
+    margin-bottom: 0.6em;
+    font-size: 1.9rem;
+  }
+
+  .values p {
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .stats ul {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+</style>

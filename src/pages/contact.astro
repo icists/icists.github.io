@@ -1,0 +1,165 @@
+---
+// Contact. The Squarespace form is replaced by an email button.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { getSingle } from '../lib/content';
+
+const page = await getSingle('contact');
+const site = await getSingle('site');
+const tel = site.president.phone.replace(/[^\d+]/g, '');
+---
+
+<BaseLayout title={page.title}>
+  <Hero image={page.heroImage} title={page.title.toUpperCase()} size="small" dim={0.45} />
+
+  <section class="section">
+    <div class="container grid">
+      <div class="column">
+        <section class="block">
+          <h2 class="condensed">{page.email.heading}</h2>
+          {
+            page.email.items.map((item) => (
+              <p>
+                {item.text}{' '}<a href={`mailto:${item.address}`}><strong>{item.address}</strong></a>
+              </p>
+            ))
+          }
+        </section>
+
+        <section class="block">
+          <h2 class="condensed">{page.phone.heading}</h2>
+          <p>
+            {site.president.title}, {site.president.name}:{' '}<a href={`tel:${tel}`}>{site.president.phone}</a>
+          </p>
+        </section>
+
+        <section class="block">
+          <h2 class="condensed">{page.social.heading}</h2>
+          <a class="social" href={site.instagram.href} target="_blank" rel="noopener">
+            <Icon name="instagram" size={40} />
+            <span>{site.instagram.label}</span>
+          </a>
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="block">
+          <h2 class="condensed">{page.office.heading}</h2>
+          <ul class="office">
+            {page.office.lines.map((line) => <li>{line}</li>)}
+          </ul>
+          <iframe class="map" src={page.office.mapEmbed} title="ICISTS office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <p class="map-link">
+            <a href={site.address.mapUrl} target="_blank" rel="noopener">Naver Map</a>
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="container-narrow write">
+      <h2 class="condensed">{page.write.heading}</h2>
+      <p>{page.write.text}</p>
+      <Button href={`mailto:${page.write.address}`}>
+        <Icon name="mail" size={20} />
+        {page.write.buttonLabel}
+      </Button>
+      <p class="address">{page.write.address}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 6vw, 80px);
+  }
+
+  .block + .block {
+    margin-top: clamp(40px, 6vw, 64px);
+  }
+
+  h2 {
+    padding-bottom: 0.3em;
+    margin-bottom: 0.7em;
+    border-bottom: 1px solid rgb(255 255 255 / 0.6);
+    font-size: clamp(1.9rem, 3vw, 2.3rem);
+  }
+
+  .block p {
+    font-size: 1.15rem;
+  }
+
+  .block p + p {
+    margin-top: 0.8em;
+  }
+
+  .block a {
+    text-underline-offset: 3px;
+  }
+
+  .social {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.2rem;
+    text-decoration: none;
+  }
+
+  .social:hover {
+    color: var(--color-yellow);
+  }
+
+  .office {
+    margin: 0 0 28px;
+    padding-left: 1.2em;
+    font-size: 1.15rem;
+    list-style: '·  ';
+  }
+
+  .office li + li {
+    margin-top: 0.4em;
+  }
+
+  .map {
+    width: 100%;
+    aspect-ratio: 1 / 0.85;
+    border: 0;
+    filter: grayscale(0.15);
+  }
+
+  .map-link {
+    margin-top: 8px;
+    font-size: 0.95rem !important;
+    color: var(--color-text-muted);
+  }
+
+  .write {
+    margin-top: var(--section-space);
+    text-align: center;
+  }
+
+  .write h2 {
+    border: 0;
+    padding: 0;
+  }
+
+  .write p {
+    margin-bottom: 1.4em;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+  }
+
+  .write .address {
+    margin-top: 0.9em;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

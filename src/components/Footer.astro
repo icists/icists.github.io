@@ -1,0 +1,84 @@
+---
+import { getSingle } from '../lib/content';
+
+const site = await getSingle('site');
+const year = new Date().getFullYear();
+const tel = site.president.phone.replace(/[^\d+]/g, '');
+---
+
+<footer class="site-footer" id="contact-us">
+  <div class="inner container">
+    <div class="contact">
+      <h2 class="title display">{site.footer.title}</h2>
+      <p>
+        {site.footer.emailLabel}{' '}<a href={`mailto:${site.email}`}>{site.email}</a><br />
+        {site.footer.instagramLabel}{' '}<a href={site.instagram.href} target="_blank" rel="noopener">{site.instagram.label}</a><br />
+        {site.president.title}, {site.president.name}{' '}<a href={`tel:${tel}`}>{site.president.phone}</a>
+      </p>
+    </div>
+    <div class="meta">
+      <address>
+        <a href={site.address.mapUrl} target="_blank" rel="noopener">
+          {site.address.lines.map((line) => <span>{line}</span>)}
+        </a>
+      </address>
+      <p class="copyright">Copyright © {site.foundedYear}-{year} {site.name}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-yellow);
+    color: #2b2b2b;
+    padding-block: clamp(36px, 5vw, 56px);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px 48px;
+  }
+
+  .title {
+    margin-bottom: 14px;
+    color: var(--color-navy);
+    font-size: clamp(2.6rem, 5vw, 3.6rem);
+  }
+
+  p {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .meta {
+    text-align: right;
+  }
+
+  address {
+    font-style: normal;
+    margin-bottom: 18px;
+  }
+
+  address a span {
+    display: block;
+  }
+
+  .copyright {
+    color: var(--color-navy);
+    font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .meta {
+      text-align: left;
+    }
+  }
+</style>

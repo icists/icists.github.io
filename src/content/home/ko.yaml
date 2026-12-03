@@ -1,0 +1,57 @@
+# Korean home page: served at / and /main-kr
+lang: ko
+title: ICISTS
+description: Meet People, Get Inspired
+languageSwitch: { label: ENG, href: /main-en }
+
+hero:
+  image: ../../assets/images/home/hero-graffiti.jpg
+  title: "GRAFFITI 2025 : AI STARTUP"
+  subtitle: International Challengers for the Integration of Science, Technology, and Society
+  buttons:
+    - label: "More information for GRAFFITI2025: @icistskaist"
+      href: https://www.instagram.com/icistskaist
+      icon: instagram
+    - label: "More information for GRAFFITI2025: EVENTUS"
+      href: https://event-us.kr/graffitiicists/event/106598
+
+values:
+  title: 핵심 가치
+  items:
+    - icon: ../../assets/images/home/value-connection.png
+      title: 연결
+      text: 우리는 미래의 리더와 현재의 리더를 잇습니다. ICISTS는 과학기술과 사회(STS) 분야와 연관된 기업, 기관, 개인을 이어 새로운 가치를 창출합니다.
+    - icon: ../../assets/images/home/value-cooperation.png
+      title: 협력
+      text: 우리는 다양한 기업 및 기관과 협력하여 학술 행사를 개최합니다. KAIST 창업원과 함께한 GRAFFITI부터 실패연구소와 함께한 망한 과제 자랑대회까지, 유연한 협력은 ICISTS의 강점입니다.
+    - icon: ../../assets/images/home/value-integration.png
+      title: 융합
+      text: 우리는 고정관념이 만들어낸 장벽을 깹니다. SCOF를 통해 ICISTS는 과학자와 대중의 장벽을 무너뜨리고, 과학에 인문학을 더했습니다. 다양한 분야의 융합을 통해, ICISTS는 학문의 본질에 집중합니다.
+
+projects:
+  title: 역대 행사
+  items:
+    - title: ICISTS-KAIST
+      years: 2005 - 2019
+      image: ../../assets/images/home/project-conference.jpg
+      imageAlt: ICISTS-KAIST 컨퍼런스 갈라 나이트
+      text: ICISTS-KAIST 컨퍼런스는 10개국에서 최대 250명의 참가자를 2005년부터 2019년까지 모집하였습니다. 이는 아시아 최대 규모 학생 행사로써 4년 연속 [유네스코 지속가능발전교육 공식 프로젝트](https://esd.unesco.or.kr/)로 선정되었습니다.
+      link: { label: Read More, href: /icists-kaist-conferences }
+    - title: GRAFFITI
+      years: 2019 - 2023
+      image: ../../assets/images/home/project-graffiti.jpg
+      imageAlt: GRAFFITI 스타트업 페스티벌 팀 프로젝트
+      text: GRAFFITI 페스티벌은 100여명의 국내 참가자를 2019년부터 2023년까지 모집하였습니다. 시리즈 A, B 스타트업이 당면한 문제를 대학생들이 해결하는 행사로 [KAIST 창업원](https://startup.kaist.ac.kr/)과 협업하였습니다.
+      link: { label: Read More, href: /graffiti-startup-festival }
+    - title: SCOF
+      years: 2022 - 2023
+      image: ../../assets/images/home/project-scof.jpg
+      imageAlt: SCOF 참가자들이 부스를 둘러보는 모습
+      text: SCOF는 60여명의 국내 참가자를 2022년부터 2023년까지 모집하였습니다. 당시만 해도 생소한 개념이었던 과학 커뮤니케이션의 전파를 위해 노력했던 SCOF는 과학의 가치를 대학생들이 체험한다는 실험적 목적을 인정받은 바 있습니다.
+      link: { label: Read More, href: /scof-2023 }
+    - title: 망한 과제 자랑대회
+      years: "2023 -"
+      image: ../../assets/images/home/project-failure-contest.jpg
+      imageAlt: 망한 과제 자랑대회 발표 모습
+      text: 2023년 10월 진행한 망한 과제 자랑대회는 [실패연구소](https://caf.kaist.ac.kr/)와 ICISTS가 공동 주최한 행사입니다. 실패를 공유한다는 행사의 취지가 큰 공감을 얻어 140여명의 KAIST 구성원 외에도 외부 언론 [15팀](https://www.google.com/search?q=망한+과제+자랑대회)이 [취재](https://search.naver.com/search.naver?where=nexearch&query=망한+과제+자랑대회)를 진행하였습니다.
+      link: { label: Read More, href: /newsroom }

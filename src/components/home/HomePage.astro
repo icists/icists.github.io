@@ -1,0 +1,247 @@
+---
+// Home page view shared by the Korean (/, /main-kr) and English (/main-en) versions.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../Hero.astro';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { markdownInline } from '../../lib/markdown';
+
+interface Props {
+  page: CollectionEntry<'home'>['data'];
+  canonicalPath?: string;
+}
+
+const { page, canonicalPath } = Astro.props;
+const { hero, values, projects } = page;
+---
+
+<BaseLayout title={page.title} description={page.description} lang={page.lang} canonicalPath={canonicalPath}>
+  <div class="home">
+    <a class="lang-switch" href={page.languageSwitch.href} lang={page.lang === 'ko' ? 'en' : 'ko'}>
+      <Icon name="globe" size={30} />
+      <span>{page.languageSwitch.label}</span>
+    </a>
+
+    <Hero image={hero.image} title={hero.title} subtitle={hero.subtitle} size="medium" dim={0.55}>
+      <div class="hero-buttons">
+        {
+          hero.buttons.map((button) => (
+            <Button href={button.href} variant="light">
+              {button.label}
+              {button.icon && <Icon name={button.icon} size={18} />}
+            </Button>
+          ))
+        }
+      </div>
+    </Hero>
+
+    <section class="values section">
+      <div class="container">
+        <h2 class="section-title display">{values.title}</h2>
+        <ul class="value-list">
+          {
+            values.items.map((value) => (
+              <li class="value-card">
+                <Image src={value.icon} alt="" width={64} height={64} />
+                <h3 class="display">{value.title}</h3>
+                <p>{value.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2 class="section-title display container">{projects.title}</h2>
+      {
+        projects.items.map((project, i) => (
+          <article class:list={['project', { reverse: i % 2 === 1 }]}>
+            <div class="project-image">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 860px) 100vw, 50vw"
+              />
+            </div>
+            <div class="project-text">
+              <h3 class="display">{project.title}</h3>
+              <p class="years">{project.years}</p>
+              <p class="rich" set:html={markdownInline(project.text)} />
+              <Button href={project.link.href}>{project.link.label}</Button>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .home {
+    position: relative;
+  }
+
+  .lang-switch {
+    position: absolute;
+    top: calc(var(--header-height) + 20px);
+    right: var(--gutter);
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 22px 6px 8px;
+    border-radius: 999px;
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+    transition: transform 0.2s ease;
+  }
+
+  .lang-switch:hover {
+    transform: translateY(-2px);
+  }
+
+  .lang-switch span {
+    padding-top: 2px;
+  }
+
+  .hero-buttons {
+    display: grid;
+    gap: 16px;
+    width: min(100%, 540px);
+    margin-top: 36px;
+  }
+
+  .section-title {
+    margin-bottom: clamp(36px, 6vw, 72px);
+    text-align: center;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+
+  .value-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 40px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .value-card {
+    padding: 32px 28px 36px;
+    border-radius: 32px;
+    background: var(--color-card);
+    box-shadow: 0 0 24px rgb(255 255 255 / 0.04);
+  }
+
+  .value-card img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .value-card h3 {
+    margin: 22px 0 14px;
+    font-size: 1.5rem;
+  }
+
+  .value-card p {
+    color: var(--color-text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .projects {
+    padding-bottom: var(--section-space);
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+  }
+
+  .project + .project {
+    margin-top: clamp(56px, 8vw, 96px);
+  }
+
+  .project-image img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .project-text {
+    max-width: 540px;
+    padding-right: var(--gutter);
+  }
+
+  .project.reverse .project-image {
+    order: 2;
+  }
+
+  .project.reverse .project-text {
+    justify-self: end;
+    padding-right: 0;
+    padding-left: var(--gutter);
+  }
+
+  .project h3 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    text-wrap: balance;
+  }
+
+  .years {
+    margin: 0.4em 0 1.4em;
+    color: var(--color-yellow);
+    font-size: 1.25rem;
+  }
+
+  .project-text .rich {
+    margin-bottom: 2.2em;
+    font-size: 1.12rem;
+  }
+
+  .project-text .rich :global(a) {
+    color: var(--color-yellow);
+  }
+
+  @media (max-width: 860px) {
+    .value-list {
+      grid-template-columns: 1fr;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+
+    .project,
+    .project.reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .project.reverse .project-image {
+      order: 0;
+    }
+
+    .project-text,
+    .project.reverse .project-text {
+      justify-self: stretch;
+      max-width: none;
+      padding-inline: var(--gutter);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .lang-switch {
+      top: calc(var(--header-height) + 12px);
+      font-size: 1rem;
+      padding: 4px 16px 4px 6px;
+    }
+  }
+</style>

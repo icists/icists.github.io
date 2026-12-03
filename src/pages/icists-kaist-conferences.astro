@@ -1,0 +1,54 @@
+---
+// Projects > ICISTS-KAIST Conferences
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditionBlock from '../components/EditionBlock.astro';
+import { getSingle } from '../lib/content';
+
+const page = await getSingle('conferences');
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <section class="section conferences">
+    <div class="container">
+      <header class="intro">
+        <h1 class="display">{page.title}</h1>
+        <p>{page.description}</p>
+      </header>
+      <div class="list">
+        {
+          page.editions.map((edition) => (
+            <EditionBlock id={edition.title.replace(/\D/g, '')} {...edition} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .conferences {
+    padding-top: clamp(40px, 6vw, 72px);
+  }
+
+  .intro {
+    margin-bottom: clamp(48px, 7vw, 88px);
+    text-align: center;
+  }
+
+  .intro h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+  }
+
+  .intro p {
+    margin-top: 0.6em;
+    color: var(--color-yellow);
+    font-size: 1.2rem;
+  }
+
+  .list {
+    display: grid;
+    gap: clamp(64px, 9vw, 112px);
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+</style>

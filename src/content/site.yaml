@@ -1,0 +1,43 @@
+# Site-wide information: header menu, footer and contact details.
+name: ICISTS
+fullName: International Challengers for the Integration of Science, Technology, and Society
+tagline: Meet People, Get Inspired
+logo: ../assets/images/brand/icists-logo-white.png
+email: icists@icists.org
+instagram:
+  label: "@icistskaist"
+  href: https://www.instagram.com/icistskaist/
+president:
+  title: President
+  name: Dong-hyeon Kim
+  phone: "+82 10-3283-2661"
+address:
+  lines:
+    - "Room #3105, KAIST N11, 291,"
+    - Daehak-ro, Yuseong-gu, Daejeon, Korea
+  mapUrl: https://map.naver.com/p/entry/place/13328797
+foundedYear: 2003
+
+nav:
+  - label: About Us
+    href: /what-we-do
+    children:
+      - { label: Introduction, href: /what-we-do }
+      - { label: Divisions, href: /divisions }
+      - { label: Blog, href: /blog }
+      - { label: Newsroom, href: /newsroom }
+  - label: Projects
+    href: /icists-kaist-conferences
+    children:
+      - { label: ICISTS-KAIST Conferences, href: /icists-kaist-conferences }
+      - { label: GRAFFITI Startup Festival, href: /graffiti-startup-festival }
+      - { label: SCOF 2022, href: /scof-2022 }
+      - { label: SCOF 2023, href: /scof-2023 }
+      - { label: Hackafair, href: /icists-hackafair-2024 }
+  - label: Contact
+    href: /contact
+
+footer:
+  title: Contact Us
+  emailLabel: For any inquiries, please E-Mail
+  instagramLabel: Instagram

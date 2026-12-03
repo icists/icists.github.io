@@ -1,0 +1,165 @@
+# Projects > ICISTS-KAIST Conferences (/icists-kaist-conferences). Newest first.
+title: ICISTS-KAIST Conferences
+description: History of ICISTS Conferences
+editions:
+  - title: ICISTS-KAIST 2019
+    theme: "The Art Of Science: Expression"
+    poster: ../../assets/images/conferences/poster-2019.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**The Canvas** : Science Communication", "**The Palette** : Convergence of Art and Science", "**Science in Nutshell**"]
+      - heading: Notable Speakers
+        people: [{ name: Jaejun Yu }, { name: Jaeweon Cho }, { name: Jung-Hyun Kim }, { name: Woonam Kim }, { name: Alvaro Cassinelli }, { name: Kimchi and Chips Studio }]
+  - title: ICISTS-KAIST 2018
+    theme: "Presence of The Wall: Constraint or Control"
+    poster: ../../assets/images/conferences/poster-2018.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**Constraint** : Spatial-Time Limit / Urban problems", "**Control** : Entertainment Content / Business Intelligence"]
+      - heading: Notable Speakers
+        people: [{ name: Joy Yamamoto }, { name: Jordan Duffy }, { name: Des Freedman }, { name: Michael Ludden }, { name: Sven Kreiss }, { name: Wilneida Negron }]
+  - title: ICISTS-KAIST 2017
+    theme: "Draw The Web: Interactions in Society"
+    poster: ../../assets/images/conferences/poster-2017.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**Settlement** : Reaching a Solid Stage", "**Movement** : Change through A.I.", "**Inequality** : Where to Go on the Uneven Web"]
+      - heading: Notable Speakers
+        people: [{ name: Scott Amyx }, { name: Jonathan D. Gosier }, { name: Nigel Parker }]
+  - title: ICISTS-KAIST 2016
+    theme: Beyond The Center
+    poster: ../../assets/images/conferences/poster-2016.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**Fintech** : Unbundling of Services", "**Healthcare** : Creation of Needs", "**Global Treaty** : Disparity of Technology"]
+      - heading: Notable Speakers
+        people:
+          - { name: Dennis Hong, href: "https://www.romela.org/dr-dennis-hong/" }
+          - { name: Dor Konforty, href: "http://www.synereo.com/" }
+          - { name: Marzena J. Rostek, href: "http://www.econ.wisc.edu/" }
+  - title: ICISTS-KAIST 2015
+    theme: Shaping The Future
+    poster: ../../assets/images/conferences/poster-2015.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**Robotics**", "**Medicine**", "**Science Communication**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Alan Irwin, href: "https://www.science-and-you.com/en/alan-irwin" }
+          - { name: Peter J. Yonellato, href: "http://lpm.hms.harvard.edu/" }
+          - { name: Vitalik Buterin, href: "http://www.ethereum.org/" }
+          - { name: Wendell Wallach, href: "http://bioethics.yale.edu/" }
+  - title: ICISTS-KAIST 2014
+    theme: Does Science Lead Progress?
+    poster: ../../assets/images/conferences/poster-2014.jpg
+    sections:
+      - heading: Subtopics
+        items:
+          - Privacy and Cyber Surveillance / Algorithm World / Privatization of Life
+          - Sustainability and Environment / The GMO Debate
+          - Commercialization of Science / Science for Equality / Our Images of Science
+      - heading: Notable Speakers
+        people:
+          - { name: Langdon Winner, href: "https://www.langdonwinner.com/about" }
+          - { name: Stephen Hilgartner, href: "https://sts.cornell.edu/stephen-hilgartner" }
+          - { name: Kee Chang Kim, href: "https://www.opennet.or.kr/tag/김기창" }
+          - { name: Nick Perkins, href: "https://www.scidev.net/global/author.nick-ishmael-perkins.html" }
+  - title: ICISTS-KAIST 2013
+    theme: "The Perfect Alliance: Coexistence for Human Society"
+    poster: ../../assets/images/conferences/poster-2013.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**New Values**", "**Synergetic Resolution**", "**Essential Communication**"]
+      - heading: Notable Speakers
+        people:
+          - { name: David Christian, href: "https://bighistory.org/executive-committee/" }
+          - { name: Gretchen Kalonji, href: "https://unesdoc.unesco.org/ark:/48223/pf0000188379" }
+          - { name: Sheila Jasanoff, href: "https://www.hks.harvard.edu/faculty/sheila-jasanoff" }
+          - { name: Walter Bender, href: "https://www.media.mit.edu/people/walter/overview/" }
+  - title: ICISTS-KAIST 2012
+    theme: "Age of Integration: Beyond the Borders of Knowledge"
+    poster: ../../assets/images/conferences/poster-2012.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**Science X Arts**", "**Natural Science X Social Science**", "**Science Technology X Human Society**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Do Yeon Kim, href: "https://gonggam.korea.kr/newsContentView.es?mid=a10207000000&section_id=NCCD_POLICY&content=NC002&code_cd=0108000000&nPage=734&b_list=9&news_id=EBC6D40130A94203E0540021F662AC5F" }
+          - { name: Hee Sup Shin, href: "http://m.nobelscience.net/news/articleView.html?idxno=1242" }
+          - { name: So Young Roh, href: "https://www.nabi.or.kr/page/about/dletter.php" }
+          - { name: S. Shyam Sundar, href: "https://media.psu.edu/expert/s-shyam-sundar" }
+  - title: ICISTS-KAIST 2011
+    theme: "Metamorphosis: The Future of Human Society in the Information Era"
+    poster: ../../assets/images/conferences/poster-2011.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**Digital Sensibility**", "**Social Web Revolution**", "**New Flow of Society led by Information Technology**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Amber Case, href: "https://www.oreilly.com/pub/au/4553" }
+          - { name: Kil Nam Chon, href: "https://www.kri.sfc.keio.ac.jp/en/lab/internetr/" }
+          - { name: Donald Norman, href: "https://en.wikipedia.org/wiki/Don_Norman" }
+          - { name: Don Marinelli, href: "https://studioforcreativeinquiry.org/people/don-marinelli" }
+  - title: ICISTS-KAIST 2010
+    theme: Designing the Future through Science and Technology
+    poster: ../../assets/images/conferences/poster-2010.jpg
+    sections:
+      - heading: Workshops
+        items: ["**Ubitopia**", "**Sustainable Energy**", "**Space Engineering**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Jung Uck Seo, href: "https://www.dt.co.kr/contents.html?article_no=2010092002010951747002" }
+          - { name: Jamie Brown }
+  - title: ICISTS-KAIST 2009
+    theme: Powered by Diversity, Harnessed by Unity
+    poster: ../../assets/images/conferences/poster-2009.jpg
+    sections:
+      - heading: Subtopics
+        items: ["**Climate Change**", "**Human-Computer Interaction**", "**Nano Clinic**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Chan Mo Park, href: "https://www.mk.co.kr/news/business/4590337" }
+          - { name: Ray Hammond, href: "https://www.rayhammond.com/about/" }
+  - title: ICISTS-KAIST 2008
+    theme: Powered by Diversity, Harnessed by Unity
+    poster: ../../assets/images/conferences/poster-2008.jpg
+    sections:
+      - heading: Workshops
+        items: ["**Human-Robot Symbiotic Society**", "**Neo-Brain Science**", "**Traffimatics**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Myung Ja Kim, href: "https://ko.wikipedia.org/wiki/김명자" }
+          - { name: Jim Dator, href: "https://manoa.hawaii.edu/futures-center/" }
+  - title: ICISTS-KAIST 2007
+    theme: "Design for the Future: Promising Fields of Science and Technology"
+    poster: ../../assets/images/conferences/poster-2007.jpg
+    sections:
+      - heading: Workshops
+        items: ["**Media Revolution**", "**Dreams of Life Extension**", "**Utopia, Dreams Come True**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Kun Mo Chung, href: "https://ko.wikipedia.org/wiki/정근모" }
+          - { name: Zang Hee Cho, href: "https://ko.wikipedia.org/wiki/조장희" }
+          - { name: Peter Rogers, href: "https://groups.seas.harvard.edu/rogers/" }
+  - title: ICISTS-KAIST 2006
+    theme: The First Step to the Future Leader
+    poster: ../../assets/images/conferences/poster-2006.jpg
+    sections:
+      - heading: Workshops
+        items: ["**Culture Technology**", "**Nano Technology**", "**Future Automobile**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Jae Woong Lee, href: "https://namu.wiki/w/이재웅(기업인)" }
+          - { name: Don Marinelli, href: "https://studioforcreativeinquiry.org/people/don-marinelli" }
+          - { name: Seung Taik Yang, href: "https://ko.wikipedia.org/wiki/양승택" }
+  - title: ICISTS-KAIST 2005
+    theme: "Design for the Future: Promising Fields of Science and Technology"
+    poster: ../../assets/images/conferences/poster-2005.jpg
+    sections:
+      - heading: Workshops
+        items: ["**Online Culture**", "**Paradigm Shift in Biotechnology**", "**The Next Generation Life Style**"]
+      - heading: Notable Speakers
+        people:
+          - { name: Seung Soo Han, href: "https://ko.wikipedia.org/wiki/한승수" }
+          - { name: Jang Wook Lee, href: "https://www.who.int/news/item/22-05-2006-a-tribute-to-dr-lee-jong-wook-director-general-of-who" }
+          - { name: Robert Laughlin, href: "https://profiles.stanford.edu/robert-laughlin" }

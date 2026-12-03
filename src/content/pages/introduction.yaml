@@ -1,0 +1,29 @@
+# About Us > Introduction (/what-we-do)
+title: Introduction
+hero:
+  image: ../../assets/images/about/team-2024.jpg
+  eyebrow: Meet People, Get Inspired
+  # Bold letters are highlighted in yellow.
+  title: "**I**nternational **C**hallengers for the **I**ntegration of **S**cience, **T**echnology, and **S**ociety"
+
+letter: |
+  Hello, I am Dong-hyeon Kim, the president of ICISTS.
+
+  ICISTS (International Challengers for the Integration of Science, Technology, and Society) began in November 2003 as KAIST's network for [Harvard's HPAIR](https://www.hpair.org/). However, we didn't remain just a branch; in 2005, we acquired a new name and independence, setting our sights on hosting student conferences in the field of science and technology.
+
+  From [ICISTS conferences](/icists-kaist-conferences), where students all around the world exchanged views and met distinguished leaders, to [GRAFFITI](/graffiti-startup-festival), an entrepreneurial event connecting startups and students, and [SCOF](/scof-2023), which aimed at experiencing science communication, ICISTS has been active for the past 21 years. Today, we continue to work towards our vision of being a scholarly event network that connects current and future leaders across corporations, institutions, and individuals.
+
+stats:
+  - { value: "3,479", label: participants }
+  - { value: "23", label: large-scale events }
+  - { value: "34+", label: key partners }
+
+values:
+  title: Core Values
+  items:
+    - title: Connection
+      text: We connect current and future leaders through academic events. ICISTS bridges companies, institutions, and individuals in the science and technology sector to create new value.
+    - title: Cooperation
+      text: We host various academic events by collaborating with multiple companies and institutions. From GRAFFITI which we partnered with the KAIST Startup Institute to hold to the "Failed Project Exhibition" that was held with the Institute of Failure Studies, flexible cooperation is ICISTS's strength.
+    - title: Integration
+      text: We break down the barriers created by stereotypes. Through SCOF, we dismantled the boundaries between the public and scientists, merging science with the fields of humanities. By integrating diverse fields, ICISTS focuses on the essence of knowledge.

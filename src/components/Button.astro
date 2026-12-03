@@ -1,0 +1,65 @@
+---
+import { isExternal } from '../lib/markdown';
+
+interface Props {
+  href: string;
+  variant?: 'dark' | 'light';
+  download?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'dark', download = false, class: className } = Astro.props;
+const external = isExternal(href) || download;
+---
+
+<a
+  href={href}
+  class:list={['button', `button--${variant}`, className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  download={download ? '' : undefined}
+>
+  <slot />
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 48px;
+    padding: 0.7em 1.9em;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+  }
+
+  .button--dark {
+    background: var(--color-button);
+    color: var(--color-text);
+  }
+
+  .button--dark:hover {
+    background: var(--color-button-hover);
+  }
+
+  .button--light {
+    background: rgb(255 255 255 / 0.72);
+    color: var(--color-ink);
+    backdrop-filter: blur(4px);
+  }
+
+  .button--light:hover {
+    background: rgb(255 255 255 / 0.88);
+  }
+</style>

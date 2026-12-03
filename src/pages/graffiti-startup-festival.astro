@@ -1,0 +1,146 @@
+---
+// Projects > GRAFFITI Startup Festival
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import EditionBlock from '../components/EditionBlock.astro';
+import { getSingle } from '../lib/content';
+import { markdown, markdownInline } from '../lib/markdown';
+
+const page = await getSingle('graffiti');
+const { sponsors, ...edition } = page.edition;
+---
+
+<BaseLayout title={page.title}>
+  <Hero image={page.hero.image} title={page.hero.title} size="large" dim={0.4} />
+
+  <section class="section">
+    <div class="container edition">
+      <EditionBlock {...edition}>
+        <ul class="sponsors">
+          {
+            sponsors.map((sponsor) => (
+              <li>
+                <Image src={sponsor.logo} alt={sponsor.name} width={240} />
+              </li>
+            ))
+          }
+        </ul>
+      </EditionBlock>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container content">
+      <h2 class="about-title display">{page.about.title}</h2>
+      <div class="lead rich" set:html={markdown(page.about.body)} />
+
+      {
+        page.blocks.map((block) => {
+          const Heading = block.level;
+          return (
+            <section class:list={['block', `block--${block.level}`]}>
+              <Heading class="condensed">{block.heading}</Heading>
+              {block.body && <div class="rich" set:html={markdown(block.body)} />}
+              {block.items && (
+                <ul class="rich">
+                  {block.items.map((item) => (
+                    <li set:html={markdownInline(item)} />
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .edition {
+    max-width: 1040px;
+  }
+
+  .sponsors {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 28px;
+    align-items: center;
+    margin: 2.2em 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sponsors img {
+    width: 100%;
+    max-height: 56px;
+    object-fit: contain;
+  }
+
+  .about {
+    padding-bottom: var(--section-space);
+  }
+
+  .content {
+    max-width: 1040px;
+  }
+
+  .about-title {
+    padding-bottom: 0.25em;
+    margin-bottom: 0.6em;
+    border-bottom: 1px solid rgb(255 255 255 / 0.6);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+  }
+
+  .lead {
+    font-size: 1.2rem;
+  }
+
+  .lead :global(p) {
+    margin-bottom: 0.8em;
+  }
+
+  .block {
+    margin-top: 2.6em;
+  }
+
+  .block--h3 {
+    margin-top: 1.6em;
+  }
+
+  .block h2 {
+    margin-bottom: 0.6em;
+    color: var(--color-yellow);
+    font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+  }
+
+  .block h3 {
+    margin-bottom: 0.5em;
+    font-size: clamp(1.5rem, 2.6vw, 1.8rem);
+  }
+
+  .block :global(strong) {
+    color: var(--color-yellow);
+  }
+
+  .block :global(p) {
+    margin-bottom: 0.7em;
+  }
+
+  .block ul {
+    margin: 0;
+    padding-left: 1.4em;
+    list-style: '·  ';
+  }
+
+  .block li + li {
+    margin-top: 0.4em;
+  }
+
+  @media (max-width: 560px) {
+    .sponsors {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

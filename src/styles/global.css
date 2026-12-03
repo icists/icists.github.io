@@ -1,0 +1,186 @@
+/*
+ * Design tokens and base styles.
+ * The look of the site is defined here and in the <style> blocks of src/components.
+ * Content (text, images, links) lives in src/content and does not depend on this file.
+ */
+
+@font-face {
+  font-family: 'Gmarket Sans';
+  src: url('./fonts/GmarketSansBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #000;
+  --color-text: #fff;
+  --color-text-muted: rgb(255 255 255 / 0.82);
+  --color-yellow: #f7be62;
+  --color-navy: #192d65;
+  --color-sky: #86acd6;
+  --color-ink: #111;
+  --color-card: #383635;
+  --color-button: #262626;
+  --color-button-hover: #3a3a3a;
+
+  --font-display: 'Gmarket Sans', 'Pretendard Variable', sans-serif;
+  --font-condensed: 'League Gothic', 'Gmarket Sans', 'Pretendard Variable', sans-serif;
+  --font-body: 'Outfit Variable', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+  --header-height: 64px;
+  --content-width: 1180px;
+  --text-width: 760px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-space: clamp(56px, 9vw, 112px);
+  --radius: 10px;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Layout helpers */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--content-width));
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: min(100% - 2 * var(--gutter), var(--text-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+/* Type styles */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.condensed {
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+/* Rendered markdown */
+.rich a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.rich mark {
+  background: none;
+  color: var(--color-yellow);
+}
+
+.rich mark.sky {
+  color: var(--color-sky);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
