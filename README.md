@@ -58,7 +58,11 @@ npm run preview  # 빌드 결과 미리 보기
 
 ## 도메인(icists.org) 연결
 
-도메인을 관리하는 곳(Amazon Route 53 등)의 DNS에서 다음과 같이 설정합니다.
+icists.org는 Amazon Registrar에서 등록했고, DNS는 AWS Route 53(Hosted zones → icists.org)에서 관리합니다. 메일은 Google Workspace를 쓰므로 MX·TXT 레코드는 건드리지 않습니다.
+
+1. (권장, 조직 owner만 가능) 조직 Settings → Pages → Add a domain에 `icists.org`를 넣고, 안내에 나오는 TXT 레코드(`_github-pages-challenge-icists.icists.org`)를 Route 53에 추가한 뒤 Verify를 누릅니다. 다른 사람이 이 도메인을 GitHub Pages에 쓰지 못하게 막아 줍니다. TXT 레코드는 지우지 않고 계속 둡니다.
+2. 저장소 Settings → Pages → Custom domain에 `www.icists.org`를 입력하고 Save합니다. GitHub Actions로 배포하므로 CNAME 파일은 필요 없습니다.
+3. Route 53에서 다음처럼 바꿉니다. 바꾸기 전에 레코드 목록 전체를 캡처해 둡니다.
 
 | 이름 | 종류 | 값 |
 | --- | --- | --- |
@@ -66,11 +70,15 @@ npm run preview  # 빌드 결과 미리 보기
 | `icists.org` | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
 | `www.icists.org` | CNAME | `icists.github.io` |
 
-그다음:
+4. 반영되면(보통 몇 분~몇 시간, 최대 24시간) Pages 설정에서 **Enforce HTTPS**를 켭니다. `icists.org`로 들어오면 `www.icists.org`로 자동으로 넘어갑니다.
+5. `astro.config.mjs`의 `site`를 `https://www.icists.org`로 바꿔 커밋합니다.
 
-1. 저장소 Settings → Pages → Custom domain에 `www.icists.org`를 입력하고 저장합니다. DNS 확인이 끝나면 **Enforce HTTPS**를 켭니다.
-2. `astro.config.mjs`의 `site`를 `https://www.icists.org`로 바꿔 커밋합니다.
-3. 기존 Squarespace용 DNS 레코드(A, CNAME 등)는 지워야 충돌이 나지 않습니다. 메일(MX) 레코드는 건드리지 않습니다.
+### Squarespace 해지 전에
+
+- 새 도메인 연결이 잘 되는지 며칠 확인한 뒤 해지합니다. 해지 후 30일이 지나면 Squarespace의 사이트 내용이 삭제됩니다.
+- 블로그 글은 아직 옮기지 않았으니, 해지 전에 Settings → Import & Export → Export(WordPress)로 내보내 보관합니다.
+- 결제(Billing) 화면에 Google Workspace나 도메인 구독이 같이 있는지 봅니다. 웹사이트 구독을 해지해도 그것들은 따로 남습니다.
+- 해지 후 Route 53에 남은 Squarespace 확인용 레코드(값이 `verify.squarespace.com`인 CNAME 등)는 지워도 됩니다.
 
 ## 옛 주소 유지
 
