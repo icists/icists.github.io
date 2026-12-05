@@ -17,9 +17,9 @@ social:
 office:
   heading: Find Our Office
   lines:
-    - "Room #3105, KAIST N11, 291 Daehak-ro, Yuseong-gu, Daejeon, Korea"
-    - 대전광역시 유성구 대학로 291 (한국과학기술원), N11 우체국건물 3105호
-  mapEmbed: https://maps.google.com/maps?q=36.3704227,127.3602716&z=15&output=embed
+    - "Room #107, KAIST Sports Complex (N3), 291 Daehak-ro, Yuseong-gu, Daejeon, Korea"
+    - 대전광역시 유성구 대학로 291 (한국과학기술원), 스포츠컴플렉스 (N3) 107호
+  mapEmbed: https://maps.google.com/maps?q=KAIST+Sports+Complex+N3&z=16&output=embed
 write:
   heading: Send us an email
   text: Have a question or a partnership idea? Send us an email and we will get back to you.
