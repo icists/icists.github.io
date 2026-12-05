@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Change to 'https://www.icists.org' once the domain points at GitHub Pages.
-  site: 'https://icists.github.io',
+  // Must match the custom domain set in the repository's Settings → Pages.
+  site: 'https://www.icists.org',
   // Old Squarespace URLs that only redirected or were empty folders.
   redirects: {
     '/about-us': '/what-we-do',

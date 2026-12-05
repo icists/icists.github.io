@@ -2,7 +2,7 @@
 
 ICISTS 웹사이트입니다. [Astro](https://astro.build)로 만든 정적 사이트이고, GitHub Pages에서 무료로 호스팅합니다.
 
-- 배포 주소: https://icists.github.io (도메인 연결 후 https://www.icists.org)
+- 배포 주소: https://www.icists.org (icists.org, icists.github.io로 들어와도 이 주소로 넘어옵니다)
 - `main` 브랜치에 push하면 GitHub Actions가 자동으로 빌드해서 배포합니다.
 
 ## 왜 Astro인가
