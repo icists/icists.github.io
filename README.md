@@ -2,7 +2,7 @@
 
 ICISTS 웹사이트입니다. [Astro](https://astro.build)로 만든 정적 사이트이고, GitHub Pages에서 무료로 호스팅합니다.
 
-- 배포 주소: https://www.icists.org (icists.org, icists.github.io로 들어와도 이 주소로 넘어옵니다)
+- 배포 주소: https://icists.org (www.icists.org, icists.github.io로 들어와도 이 주소로 넘어옵니다)
 - `main` 브랜치에 push하면 GitHub Actions가 자동으로 빌드해서 배포합니다.
 
 ## 왜 Astro인가
@@ -61,17 +61,17 @@ npm run preview  # 빌드 결과 미리 보기
 icists.org는 Amazon Registrar에서 등록했고, DNS는 AWS Route 53(Hosted zones → icists.org)에서 관리합니다. 메일은 Google Workspace를 쓰므로 MX·TXT 레코드는 건드리지 않습니다.
 
 1. (권장, 조직 owner만 가능) 조직 Settings → Pages → Add a domain에 `icists.org`를 넣고, 안내에 나오는 TXT 레코드(`_github-pages-challenge-icists.icists.org`)를 Route 53에 추가한 뒤 Verify를 누릅니다. 다른 사람이 이 도메인을 GitHub Pages에 쓰지 못하게 막아 줍니다. TXT 레코드는 지우지 않고 계속 둡니다.
-2. 저장소 Settings → Pages → Custom domain에 `www.icists.org`를 입력하고 Save합니다. GitHub Actions로 배포하므로 CNAME 파일은 필요 없습니다.
+2. 저장소 Settings → Pages → Custom domain에 `icists.org`를 입력하고 Save합니다. GitHub Actions로 배포하므로 CNAME 파일은 필요 없습니다.
 3. Route 53에서 다음처럼 바꿉니다. 바꾸기 전에 레코드 목록 전체를 캡처해 둡니다.
 
 | 이름 | 종류 | 값 |
 | --- | --- | --- |
 | `icists.org` | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
 | `icists.org` | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
-| `www.icists.org` | CNAME | `icists.github.io` |
+| `www.icists.org` | CNAME | `icists.github.io` (www로 들어온 방문자를 icists.org로 넘기는 데 필요) |
 
-4. 반영되면(보통 몇 분~몇 시간, 최대 24시간) Pages 설정에서 **Enforce HTTPS**를 켭니다. `icists.org`로 들어오면 `www.icists.org`로 자동으로 넘어갑니다.
-5. `astro.config.mjs`의 `site`를 `https://www.icists.org`로 바꿔 커밋합니다.
+4. 반영되면(보통 몇 분~몇 시간, 최대 24시간) Pages 설정에서 **Enforce HTTPS**를 켭니다. `www.icists.org`로 들어오면 `icists.org`로 자동으로 넘어갑니다.
+5. `astro.config.mjs`의 `site`는 Custom domain과 같은 주소(`https://icists.org`)여야 합니다. 도메인을 바꾸면 여기도 같이 바꿉니다.
 
 ### Squarespace 해지 전에
 
